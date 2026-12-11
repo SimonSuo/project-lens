@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  --edge: var(--vscode-sideBarSectionHeader-border, var(--vscode-widget-border, transparent));
+  --muted: var(--vscode-descriptionForeground);
+  --link: var(--vscode-textLink-foreground);
+  --surface: var(--vscode-sideBarSectionHeader-background, var(--vscode-sideBar-background));
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 14px 20px; color: var(--vscode-sideBar-foreground); font: var(--vscode-font-size)/1.5 var(--vscode-font-family); }
+header { padding: 16px 0 14px; border-bottom: 1px solid var(--edge); }
+h1, h2, p { margin: 0; }
+h1 { margin: 5px 0 4px; font-size: 20px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+h2 { font-size: 13px; font-weight: 650; }
+small, .muted, .hint { color: var(--muted); }
+small, .hint, .path, .subhead { font-size: 11px; }
+.path { overflow-wrap: anywhere; }
+.mark { display: inline-flex; align-items: center; gap: 6px; }
+.mark::before { display: inline-block; content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--link); }
+section { border-bottom: 1px solid var(--edge); padding: 13px 0; }
+section > p, .note { margin-top: 7px; overflow-wrap: anywhere; }
+.role { display: inline-block; padding: 2px 7px; margin: 7px 0 5px; background: var(--surface); border: 1px solid var(--edge); border-radius: 4px; }
+.mono, code { font-family: var(--vscode-editor-font-family); overflow-wrap: anywhere; }
+ol, ul { list-style: none; padding: 0; margin: 6px 0 0; }
+li { padding: 5px 0; overflow-wrap: anywhere; }
+li + li { border-top: 1px solid var(--edge); }
+button { font: inherit; color: var(--link); padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+button:hover { text-decoration: underline; }
+button:focus-visible, summary:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
+.linkrow { display: block; padding: 2px 0; }
+details { margin-top: 8px; }
+summary { cursor: pointer; font-weight: 550; }
+.trace { padding: 7px 8px; margin-top: 8px; border-left: 2px solid var(--link); background: var(--surface); }
+.trace .hint { display: block; }
+footer { margin-top: 12px; }
+.loading { margin-top: 16px; }
+
+.summary { white-space: pre-wrap; }
+
+.provider { margin-top: 8px; }
+.status { margin-top: 8px; }
+.evidence { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 3px 9px; font-size: 11px; }
+
+button.primary { padding: 5px 9px; border-radius: 4px; background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+button.primary:hover { background: var(--vscode-button-hoverBackground); text-decoration: none; }
+.method-name { margin-top: 5px; font-size: 15px; font-weight: 600; }
+.excerpt { display: block; margin-top: 3px; color: var(--vscode-editor-foreground); font-size: 11px; }
+.file-overview { margin-top: 12px; }
+
+.excerpt { white-space: pre-wrap; }

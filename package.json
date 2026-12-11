@@ -1,0 +1,139 @@
+{
+  "name": "project-lens",
+  "displayName": "Project Lens · 代码导读",
+  "description": "Read the active file, method and key variables with source-linked explanations and ChatGPT plan support.",
+  "version": "0.4.7",
+  "publisher": "local-lab",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Local source analysis works in Restricted Mode. AI explanations require workspace trust."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "projectLens",
+          "title": "代码导读",
+          "icon": "media/lens.svg"
+        }
+      ]
+    },
+    "views": {
+      "projectLens": [
+        {
+          "id": "projectLens.file",
+          "name": "当前文件",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "projectLens.show",
+        "title": "打开代码导读",
+        "category": "Project Lens"
+      },
+      {
+        "command": "projectLens.reindex",
+        "title": "重新索引当前项目",
+        "category": "Project Lens",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "projectLens.chooseModel",
+        "title": "使用 VS Code 提供的 AI 模型",
+        "category": "Project Lens"
+      },
+      {
+        "command": "projectLens.disableModel",
+        "title": "关闭 AI 解读",
+        "category": "Project Lens"
+      },
+      {
+        "command": "projectLens.configureOpenAI",
+        "title": "连接或配置 OpenAI API",
+        "category": "Project Lens"
+      },
+      {
+        "command": "projectLens.forgetOpenAI",
+        "title": "清除 OpenAI API Key",
+        "category": "Project Lens"
+      },
+      {
+        "command": "projectLens.connectChatGPT",
+        "title": "连接 ChatGPT 账户或更换模型",
+        "category": "Project Lens"
+      },
+      {
+        "command": "projectLens.signOutChatGPT",
+        "title": "退出 ChatGPT 连接",
+        "category": "Project Lens"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "projectLens.reindex",
+          "when": "view == projectLens.file",
+          "group": "navigation"
+        },
+        {
+          "command": "projectLens.connectChatGPT",
+          "when": "view == projectLens.file",
+          "group": "1_ai@0"
+        },
+        {
+          "command": "projectLens.configureOpenAI",
+          "when": "view == projectLens.file",
+          "group": "1_ai@1"
+        },
+        {
+          "command": "projectLens.chooseModel",
+          "when": "view == projectLens.file"
+        },
+        {
+          "command": "projectLens.disableModel",
+          "when": "view == projectLens.file"
+        },
+        {
+          "command": "projectLens.forgetOpenAI",
+          "when": "view == projectLens.file",
+          "group": "1_ai@4"
+        },
+        {
+          "command": "projectLens.signOutChatGPT",
+          "when": "view == projectLens.file",
+          "group": "1_ai@5"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Project Lens",
+      "properties": {
+        "projectLens.pythonPath": {
+          "type": "string",
+          "scope": "application",
+          "default": "python3",
+          "description": "本机 Python 3 可执行文件的路径。推荐 Python 3.11 或更新版本，以解析较新的 Python 语法。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
